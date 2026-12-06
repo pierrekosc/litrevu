@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Flux{% endblock %}
+
+{% block content %}
+<h1>Flux</h1>
+
+<div class="actions">
+    <a class="button" href="{% url 'ticket-create' %}">Demander une critique</a>
+</div>
+
+{% for ticket in tickets %}
+    {% include "reviews/ticket_snippet.html" %}
+{% empty %}
+    <p>Rien à afficher pour l'instant.</p>
+{% endfor %}
+{% endblock %}

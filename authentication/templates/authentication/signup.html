@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<section class="card narrow">
+    <h1>Inscrivez-vous</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form }}
+        <div class="actions">
+            <a class="button secondary" href="{% url 'login' %}">Retourner</a>
+            <button type="submit" class="button">S'inscrire</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

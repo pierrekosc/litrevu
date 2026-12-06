@@ -1,0 +1,17 @@
+{# Un billet. Ce morceau sera réutilisé dans le flux et dans « Posts ». #}
+<article class="card post">
+    <header class="post-header">
+        <p>
+            {% if ticket.user == user %}Vous avez{% else %}{{ ticket.user }} a{% endif %}
+            demandé une critique
+        </p>
+        <time datetime="{{ ticket.time_created|date:'c' }}">{{ ticket.time_created|date:"H:i, j F Y" }}</time>
+    </header>
+    <h2>{{ ticket.title }}</h2>
+    {% if ticket.description %}
+    <p>{{ ticket.description|linebreaksbr }}</p>
+    {% endif %}
+    {% if ticket.image %}
+    <img class="ticket-image" src="{{ ticket.image.url }}" alt="Couverture : {{ ticket.title }}">
+    {% endif %}
+</article>

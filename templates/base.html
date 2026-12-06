@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}LITRevu{% endblock %} · LITRevu</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Lien pour aller direct au contenu, utile au clavier -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+        <p class="logo">LITRevu</p>
+        {% if user.is_authenticated %}
+        <nav aria-label="Menu principal">
+            <ul class="menu">
+                <li><a href="{% url 'flux' %}">Flux</a></li>
+                {# Jour 9 : Posts — Jour 10 : Abonnements #}
+                <li>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="link-button">Se déconnecter</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+        {% endif %}
+    </header>
+
+    <main id="contenu">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

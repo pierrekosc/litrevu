@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<section class="card narrow">
+    <h1>Inscrivez-vous maintenant</h1>
+    <a class="button" href="{% url 'signup' %}">S'inscrire</a>
+</section>
+
+<section class="card narrow">
+    <h2>Connectez-vous</h2>
+    {% if message %}
+    <p class="error" role="alert">{{ message }}</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit" class="button">Se connecter</button>
+    </form>
+</section>
+{% endblock %}
