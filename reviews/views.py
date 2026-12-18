@@ -1,7 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
-from reviews.forms import TicketForm
+from reviews.forms import ReviewForm, TicketForm
 from reviews.models import Ticket
 
 
@@ -59,4 +59,24 @@ def ticket_delete(request, ticket_id):
         return redirect("flux")
     return render(
         request, "reviews/ticket_delete.html", context={"ticket": ticket}
+    )
+
+
+@login_required
+def review_create(request, ticket_id):
+    """Écrire une critique en réponse à un billet."""
+    ticket = get_object_or_404(Ticket, id=ticket_id)
+    form = ReviewForm()
+    if request.method == "POST":
+        form = ReviewForm(request.POST)
+        if form.is_valid():
+            review = form.save(commit=False)
+            review.ticket = ticket
+            review.user = request.user
+            review.save()
+            return redirect("flux")
+    return render(
+        request,
+        "reviews/review_create.html",
+        context={"form": form, "ticket": ticket},
     )

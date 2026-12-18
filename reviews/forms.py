@@ -1,6 +1,6 @@
 from django import forms
 
-from reviews.models import Ticket
+from reviews.models import Review, Ticket
 
 
 class TicketForm(forms.ModelForm):
@@ -17,4 +17,26 @@ class TicketForm(forms.ModelForm):
             "title": "Titre",
             "description": "Description",
             "image": "Image",
+        }
+
+
+class ReviewForm(forms.ModelForm):
+    """Formulaire pour créer une critique.
+
+    L'auteur (user) et le billet (ticket) ne sont pas dans le formulaire :
+    la vue les remplit avec l'utilisateur connecté et le billet choisi.
+    """
+
+    class Meta:
+        model = Review
+        fields = ["headline", "rating", "body"]
+        labels = {
+            "headline": "Titre",
+            "rating": "Note",
+            "body": "Commentaire",
+        }
+        widgets = {
+            "rating": forms.RadioSelect(
+                choices=[(i, str(i)) for i in range(6)]
+            ),
         }
