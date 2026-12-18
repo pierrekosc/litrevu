@@ -48,3 +48,15 @@ def ticket_update(request, ticket_id):
     return render(
         request, "reviews/ticket_update.html", context={"form": form}
     )
+
+
+@login_required
+def ticket_delete(request, ticket_id):
+    """Supprimer un de mes billets, après confirmation."""
+    ticket = get_object_or_404(Ticket, id=ticket_id, user=request.user)
+    if request.method == "POST":
+        ticket.delete()
+        return redirect("flux")
+    return render(
+        request, "reviews/ticket_delete.html", context={"ticket": ticket}
+    )
