@@ -6,7 +6,7 @@
 <section class="card">
     <h1>Créer une critique</h1>
     <p>Vous êtes en train de poster en réponse à :</p>
-    {% include "reviews/ticket_snippet.html" with show_review_button=False show_edit_buttons=False %}
+    {% include "reviews/ticket_snippet.html" with show_review_button=False show_edit_buttons=False nested=True %}
     <form method="post">
         {% csrf_token %}
         {{ form }}

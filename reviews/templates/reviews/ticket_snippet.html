@@ -1,6 +1,7 @@
 {# Un billet. Ce morceau sera réutilisé dans le flux et dans « Posts ». #}
 {# show_review_button : bouton « Créer une critique » (dans le flux) #}
 {# show_edit_buttons : boutons Modifier / Supprimer (dans « Vos posts ») #}
+{# nested : billet cité dans une critique, son titre devient un h3 #}
 <article class="card post">
     <header class="post-header">
         <p>
@@ -9,7 +10,11 @@
         </p>
         <time datetime="{{ ticket.time_created|date:'c' }}">{{ ticket.time_created|date:"H:i, j F Y" }}</time>
     </header>
+    {% if nested %}
+    <h3>{{ ticket.title }}</h3>
+    {% else %}
     <h2>{{ ticket.title }}</h2>
+    {% endif %}
     {% if ticket.description %}
     <p>{{ ticket.description|linebreaksbr }}</p>
     {% endif %}
