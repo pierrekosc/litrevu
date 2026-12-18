@@ -7,13 +7,14 @@
 
 <div class="actions">
     <a class="button" href="{% url 'ticket-create' %}">Demander une critique</a>
+    <a class="button" href="{% url 'ticket-and-review-create' %}">Créer une critique</a>
 </div>
 
 {% for post in posts %}
     {% if post.content_type == "TICKET" %}
-        {% include "reviews/ticket_snippet.html" with ticket=post show_actions=True %}
+        {% include "reviews/ticket_snippet.html" with ticket=post show_review_button=True %}
     {% else %}
-        {% include "reviews/review_snippet.html" with review=post show_actions=True %}
+        {% include "reviews/review_snippet.html" with review=post %}
     {% endif %}
 {% empty %}
     <p>Rien à afficher pour l'instant.</p>

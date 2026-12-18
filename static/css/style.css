@@ -221,12 +221,35 @@ textarea {
 }
 
 /* Les notes de 0 à 5 sur une seule ligne */
-#id_rating {
+#id_rating,
+#id_review-rating {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
 }
 
-#id_rating label {
+#id_rating label,
+#id_review-rating label {
     font-weight: 400;
+}
+
+/* 9. Page « billet + critique » : deux blocs séparés */
+.form-block {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+}
+
+.form-block > legend {
+    padding: 0 0.5rem;
+    font-weight: 700;
+}
+
+/* Le groupe « Note » créé par Django : sans cadre */
+.form-block fieldset,
+form > div > fieldset {
+    margin: 0;
+    padding: 0;
+    border: none;
 }

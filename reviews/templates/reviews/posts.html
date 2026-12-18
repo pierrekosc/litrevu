@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Vos posts{% endblock %}
+
+{% block content %}
+<h1>Vos posts</h1>
+
+{% for post in posts %}
+    {% if post.content_type == "TICKET" %}
+        {% include "reviews/ticket_snippet.html" with ticket=post show_edit_buttons=True %}
+    {% else %}
+        {% include "reviews/review_snippet.html" with review=post show_edit_buttons=True %}
+    {% endif %}
+{% empty %}
+    <p>Vous n'avez encore rien publié.</p>
+{% endfor %}
+{% endblock %}

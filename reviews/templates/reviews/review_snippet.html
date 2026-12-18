@@ -17,8 +17,8 @@
     <p>{{ review.body|linebreaksbr }}</p>
     {% endif %}
     {# Le billet cité, sans ses boutons #}
-    {% include "reviews/ticket_snippet.html" with ticket=review.ticket show_actions=False %}
-    {% if show_actions and review.user == user %}
+    {% include "reviews/ticket_snippet.html" with ticket=review.ticket show_review_button=False show_edit_buttons=False %}
+    {% if show_edit_buttons and review.user == user %}
     <div class="actions">
         <a class="button" href="{% url 'review-update' review.id %}">Modifier</a>
         <a class="button secondary" href="{% url 'review-delete' review.id %}">Supprimer</a>

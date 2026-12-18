@@ -1,5 +1,6 @@
 {# Un billet. Ce morceau sera réutilisé dans le flux et dans « Posts ». #}
-{# show_actions : afficher les boutons (pas quand le billet est cité dans une critique) #}
+{# show_review_button : bouton « Créer une critique » (dans le flux) #}
+{# show_edit_buttons : boutons Modifier / Supprimer (dans « Vos posts ») #}
 <article class="card post">
     <header class="post-header">
         <p>
@@ -15,16 +16,16 @@
     {% if ticket.image %}
     <img class="ticket-image" src="{{ ticket.image.url }}" alt="Couverture : {{ ticket.title }}">
     {% endif %}
-    {% if show_actions %}
+    {# Un billet ne reçoit qu'une seule critique #}
+    {% if show_review_button and not ticket.review_set.exists %}
     <div class="actions">
-        {# Un billet ne reçoit qu'une seule critique #}
-        {% if not ticket.review_set.exists %}
         <a class="button" href="{% url 'review-create' ticket.id %}">Créer une critique</a>
-        {% endif %}
-        {% if ticket.user == user %}
+    </div>
+    {% endif %}
+    {% if show_edit_buttons and ticket.user == user %}
+    <div class="actions">
         <a class="button" href="{% url 'ticket-update' ticket.id %}">Modifier</a>
         <a class="button secondary" href="{% url 'ticket-delete' ticket.id %}">Supprimer</a>
-        {% endif %}
     </div>
     {% endif %}
 </article>

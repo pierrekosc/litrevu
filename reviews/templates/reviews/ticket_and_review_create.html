@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Créer une critique{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Créer une critique</h1>
+    {# Une seule balise <form> pour les deux formulaires : un seul bouton Envoyer #}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <fieldset class="form-block">
+            <legend>Livre / Article</legend>
+            {{ ticket_form }}
+        </fieldset>
+        <fieldset class="form-block">
+            <legend>Critique</legend>
+            {{ review_form }}
+        </fieldset>
+        <button type="submit" class="button">Envoyer</button>
+    </form>
+</section>
+{% endblock %}

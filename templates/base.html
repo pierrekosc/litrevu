@@ -17,7 +17,8 @@
         <nav aria-label="Menu principal">
             <ul class="menu">
                 <li><a href="{% url 'flux' %}">Flux</a></li>
-                {# Jour 9 : Posts — Jour 10 : Abonnements #}
+                <li><a href="{% url 'posts' %}">Posts</a></li>
+                {# Jour 10 : Abonnements #}
                 <li>
                     <form method="post" action="{% url 'logout' %}">
                         {% csrf_token %}
