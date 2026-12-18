@@ -40,3 +40,8 @@ class ReviewForm(forms.ModelForm):
                 choices=[(i, str(i)) for i in range(6)]
             ),
         }
+
+
+class FollowForm(forms.Form):
+    """Formulaire pour suivre quelqu'un : un simple champ texte."""
+    username = forms.CharField(max_length=150, label="Nom d'utilisateur")

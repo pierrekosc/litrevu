@@ -253,3 +253,27 @@ form > div > fieldset {
     padding: 0;
     border: none;
 }
+
+/* 10. Page Abonnements */
+.user-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.user-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.user-list li:last-child {
+    border-bottom: none;
+}
+
+.user-list form {
+    margin: 0;
+}

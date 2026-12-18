@@ -49,6 +49,13 @@ urlpatterns = [
         reviews.views.ticket_and_review_create,
         name="ticket-and-review-create",
     ),
+    # Abonnements
+    path("follows/", reviews.views.follows_page, name="follows"),
+    path(
+        "follows/<int:follow_id>/unfollow/",
+        reviews.views.unfollow,
+        name="unfollow",
+    ),
 ]
 
 # En développement, Django sert lui-même les images envoyées

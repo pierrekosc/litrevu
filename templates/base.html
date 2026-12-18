@@ -18,7 +18,7 @@
             <ul class="menu">
                 <li><a href="{% url 'flux' %}">Flux</a></li>
                 <li><a href="{% url 'posts' %}">Posts</a></li>
-                {# Jour 10 : Abonnements #}
+                <li><a href="{% url 'follows' %}">Abonnements</a></li>
                 <li>
                     <form method="post" action="{% url 'logout' %}">
                         {% csrf_token %}

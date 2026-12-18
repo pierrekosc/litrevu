@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Abonnements{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Suivre d'autres utilisateurs</h1>
+    <form method="post" class="follow-form">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit" class="button">Envoyer</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Abonnements</h2>
+    {% if following %}
+    <ul class="user-list">
+        {% for follow in following %}
+        <li>
+            <span>{{ follow.followed_user }}</span>
+            {# Désabonner = modifier la base, donc un formulaire en POST #}
+            <form method="post" action="{% url 'unfollow' follow.id %}">
+                {% csrf_token %}
+                <button type="submit" class="button secondary">
+                    Désabonner<span class="visually-hidden"> {{ follow.followed_user }}</span>
+                </button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Vous ne suivez personne pour l'instant.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Abonnés</h2>
+    {% if followers %}
+    <ul class="user-list">
+        {% for follow in followers %}
+        <li><span>{{ follow.user }}</span></li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Personne ne vous suit pour l'instant.</p>
+    {% endif %}
+</section>
+{% endblock %}

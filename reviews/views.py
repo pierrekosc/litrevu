@@ -1,23 +1,20 @@
 from itertools import chain
 
+from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
-from django.db.models import CharField, Value
+from django.db.models import CharField, Q, Value
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
-from reviews.forms import ReviewForm, TicketForm
-from reviews.models import Review, Ticket
+from reviews.forms import FollowForm, ReviewForm, TicketForm
+from reviews.models import Review, Ticket, UserFollows
 
 
-def get_user_posts(user):
-    """Les billets et critiques d'un utilisateur, les plus récents en haut."""
+def sort_posts(tickets, reviews):
+    """Mélange billets et critiques, les plus récents en haut."""
     # content_type dit au gabarit si le post est un billet ou une critique
-    tickets = Ticket.objects.filter(user=user).annotate(
-        content_type=Value("TICKET", CharField())
-    )
-    reviews = Review.objects.filter(user=user).annotate(
-        content_type=Value("REVIEW", CharField())
-    )
-    # On mélange les deux listes, puis on trie par date
+    tickets = tickets.annotate(content_type=Value("TICKET", CharField()))
+    reviews = reviews.annotate(content_type=Value("REVIEW", CharField()))
     return sorted(
         chain(tickets, reviews),
         key=lambda post: post.time_created,
@@ -25,14 +22,39 @@ def get_user_posts(user):
     )
 
 
+def get_user_posts(user):
+    """Les billets et critiques d'un utilisateur (page « Vos posts »)."""
+    return sort_posts(
+        Ticket.objects.filter(user=user),
+        Review.objects.filter(user=user),
+    )
+
+
+def get_flux_posts(user):
+    """Les posts du flux, selon les 3 règles du cahier des charges.
+
+    1. mes billets et mes critiques ;
+    2. ceux des personnes que je suis ;
+    3. les critiques en réponse à mes billets, même d'un inconnu.
+    """
+    # Les personnes que je suis (une liste d'identifiants)
+    followed_users = UserFollows.objects.filter(user=user).values(
+        "followed_user"
+    )
+    # Q(...) | Q(...) veut dire « ceci OU cela »
+    tickets = Ticket.objects.filter(
+        Q(user=user) | Q(user__in=followed_users)
+    )
+    reviews = Review.objects.filter(
+        Q(user=user) | Q(user__in=followed_users) | Q(ticket__user=user)
+    )
+    return sort_posts(tickets, reviews)
+
+
 @login_required
 def flux(request):
-    """Le flux : la première page après la connexion.
-
-    Pour l'instant, il montre seulement mes billets et mes critiques.
-    Jour 11 : on ajoutera les posts des personnes suivies.
-    """
-    posts = get_user_posts(request.user)
+    """Le flux : la première page après la connexion."""
+    posts = get_flux_posts(request.user)
     return render(request, "reviews/flux.html", context={"posts": posts})
 
 
@@ -166,3 +188,57 @@ def ticket_and_review_create(request):
         "reviews/ticket_and_review_create.html",
         context={"ticket_form": ticket_form, "review_form": review_form},
     )
+
+
+@login_required
+def follows_page(request):
+    """Page Abonnements : suivre, voir mes abonnements et mes abonnés."""
+    form = FollowForm()
+    if request.method == "POST":
+        form = FollowForm(request.POST)
+        if form.is_valid():
+            username = form.cleaned_data["username"]
+            User = get_user_model()
+            followed_user = User.objects.filter(username=username).first()
+            # Les 3 cas d'erreur : on affiche un message sous le champ
+            if followed_user is None:
+                form.add_error(
+                    "username", f"L'utilisateur « {username} » n'existe pas."
+                )
+            elif followed_user == request.user:
+                form.add_error(
+                    "username", "Vous ne pouvez pas vous suivre vous-même."
+                )
+            elif UserFollows.objects.filter(
+                user=request.user, followed_user=followed_user
+            ).exists():
+                form.add_error(
+                    "username", f"Vous suivez déjà « {username} »."
+                )
+            else:
+                UserFollows.objects.create(
+                    user=request.user, followed_user=followed_user
+                )
+                return redirect("follows")
+    # related_name du modèle : following = qui je suis,
+    # followed_by = qui me suit
+    following = request.user.following.select_related("followed_user")
+    followers = request.user.followed_by.select_related("user")
+    return render(
+        request,
+        "reviews/follows.html",
+        context={
+            "form": form,
+            "following": following,
+            "followers": followers,
+        },
+    )
+
+
+@login_required
+@require_POST
+def unfollow(request, follow_id):
+    """Ne plus suivre quelqu'un. Seulement en POST, comme une suppression."""
+    follow = get_object_or_404(UserFollows, id=follow_id, user=request.user)
+    follow.delete()
+    return redirect("follows")
