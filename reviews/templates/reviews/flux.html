@@ -9,8 +9,12 @@
     <a class="button" href="{% url 'ticket-create' %}">Demander une critique</a>
 </div>
 
-{% for ticket in tickets %}
-    {% include "reviews/ticket_snippet.html" %}
+{% for post in posts %}
+    {% if post.content_type == "TICKET" %}
+        {% include "reviews/ticket_snippet.html" with ticket=post show_actions=True %}
+    {% else %}
+        {% include "reviews/review_snippet.html" with review=post show_actions=True %}
+    {% endif %}
 {% empty %}
     <p>Rien à afficher pour l'instant.</p>
 {% endfor %}

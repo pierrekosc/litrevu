@@ -1,0 +1,27 @@
+{# Une critique, avec le billet auquel elle répond. #}
+<article class="card post">
+    <header class="post-header">
+        <p>
+            {% if review.user == user %}Vous avez{% else %}{{ review.user }} a{% endif %}
+            publié une critique
+        </p>
+        <time datetime="{{ review.time_created|date:'c' }}">{{ review.time_created|date:"H:i, j F Y" }}</time>
+    </header>
+    <h2>
+        {{ review.headline }} -
+        {# Les étoiles sont pour les yeux, le texte caché pour les lecteurs d'écran #}
+        <span class="stars" aria-hidden="true">{% for i in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+        <span class="visually-hidden">note : {{ review.rating }} sur 5</span>
+    </h2>
+    {% if review.body %}
+    <p>{{ review.body|linebreaksbr }}</p>
+    {% endif %}
+    {# Le billet cité, sans ses boutons #}
+    {% include "reviews/ticket_snippet.html" with ticket=review.ticket show_actions=False %}
+    {% if show_actions and review.user == user %}
+    <div class="actions">
+        <a class="button" href="{% url 'review-update' review.id %}">Modifier</a>
+        <a class="button secondary" href="{% url 'review-delete' review.id %}">Supprimer</a>
+    </div>
+    {% endif %}
+</article>

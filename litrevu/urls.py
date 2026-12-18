@@ -13,7 +13,7 @@ urlpatterns = [
     path("", authentication.views.login_page, name="login"),
     path("logout/", authentication.views.logout_user, name="logout"),
     path("signup/", authentication.views.signup_page, name="signup"),
-    # Flux et billets
+    # Flux, billets et critiques
     path("flux/", reviews.views.flux, name="flux"),
     path(
         "ticket/create/", reviews.views.ticket_create, name="ticket-create"
@@ -32,6 +32,16 @@ urlpatterns = [
         "ticket/<int:ticket_id>/review/",
         reviews.views.review_create,
         name="review-create",
+    ),
+    path(
+        "review/<int:review_id>/update/",
+        reviews.views.review_update,
+        name="review-update",
+    ),
+    path(
+        "review/<int:review_id>/delete/",
+        reviews.views.review_delete,
+        name="review-delete",
     ),
 ]
 

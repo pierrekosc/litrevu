@@ -203,3 +203,30 @@ textarea {
     margin: 0.25rem 0;
     padding-left: 1.2rem;
 }
+
+/* 8. Critiques */
+.stars {
+    color: var(--accent);
+    letter-spacing: 0.1em;
+}
+
+/* Texte lu par les lecteurs d'écran, mais caché à l'écran */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Les notes de 0 à 5 sur une seule ligne */
+#id_rating {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+#id_rating label {
+    font-weight: 400;
+}

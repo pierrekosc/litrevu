@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Supprimer votre critique{% endblock %}
+
+{% block content %}
+<section class="card narrow">
+    <h1>Supprimer votre critique</h1>
+    <p>Voulez-vous vraiment supprimer la critique « {{ review.headline }} » ?</p>
+    {# Supprimer = toujours en POST, jamais avec un simple lien #}
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="button">Confirmer la suppression</button>
+    </form>
+    <p><a href="{% url 'flux' %}">Annuler</a></p>
+</section>
+{% endblock %}
