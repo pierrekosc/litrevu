@@ -14,4 +14,7 @@
     {% if ticket.image %}
     <img class="ticket-image" src="{{ ticket.image.url }}" alt="Couverture : {{ ticket.title }}">
     {% endif %}
+        {% if ticket.user == user %}
+    <a class="button" href="{% url 'ticket-update' ticket.id %}">Modifier</a>
+    {% endif %}
 </article>

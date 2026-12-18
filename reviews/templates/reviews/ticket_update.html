@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Modifier votre ticket{% endblock %}
+
+{% block content %}
+<section class="card narrow">
+    <h1>Modifier votre ticket</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit" class="button">Envoyer</button>
+    </form>
+</section>
+{% endblock %}

@@ -18,6 +18,11 @@ urlpatterns = [
     path(
         "ticket/create/", reviews.views.ticket_create, name="ticket-create"
     ),
+    path(
+        "ticket/<int:ticket_id>/update/",
+        reviews.views.ticket_update,
+        name="ticket-update",
+    ),
 ]
 
 # En développement, Django sert lui-même les images envoyées
