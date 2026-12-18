@@ -1,5 +1,5 @@
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from reviews.forms import TicketForm
 from reviews.models import Ticket
@@ -32,4 +32,19 @@ def ticket_create(request):
             return redirect("flux")
     return render(
         request, "reviews/ticket_create.html", context={"form": form}
+    )
+
+
+@login_required
+def ticket_update(request, ticket_id):
+    """Modifier un de mes billets."""
+    ticket = get_object_or_404(Ticket, id=ticket_id, user=request.user)
+    form = TicketForm(instance=ticket)
+    if request.method == "POST":
+        form = TicketForm(request.POST, request.FILES, instance=ticket)
+        if form.is_valid():
+            form.save()
+            return redirect("flux")
+    return render(
+        request, "reviews/ticket_update.html", context={"form": form}
     )
